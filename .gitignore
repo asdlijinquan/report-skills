@@ -1,0 +1,8 @@
+config.json
+threatbook_*.png
+threatbook_*.html
+threatbook_*.txt
+threat_intel_*.md
+c2_report.md
+__pycache__/
+*.pyc

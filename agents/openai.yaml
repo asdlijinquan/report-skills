@@ -1,0 +1,6 @@
+interface:
+  display_name: "ThreatBook Report"
+  short_description: "Generate attribution and threat intelligence reports from ThreatBook indicators."
+  default_prompt: "Use $report-skills to investigate suspicious IPs, domains, hashes, or files and generate a structured Chinese threat intelligence report."
+policy:
+  allow_implicit_invocation: true
