@@ -22,6 +22,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone, timedelta
@@ -44,12 +45,18 @@ def load_config():
     return {}
 
 
+PLACEHOLDER_KEYS = {"replace-with-your-threatbook-api-key", "replace-with-threatbook-api-key"}
+
+
 def get_api_keys():
-    """获取所有可用的 API Key"""
+    """获取所有可用的 API Key。
+
+    过滤掉空串与占位符 key,避免用无效 key 发起无效请求;
+    无有效 key 时回退到环境变量 THREATBOOK_API_KEY。
+    """
     config = load_config()
-    keys = config.get("api_keys", [])
+    keys = [k.strip() for k in config.get("api_keys", []) if k and k.strip() not in PLACEHOLDER_KEYS]
     if not keys:
-        # 回退到环境变量
         env_key = os.getenv("THREATBOOK_API_KEY")
         if env_key:
             keys = [env_key]
@@ -257,6 +264,9 @@ def render_report(ip: str, api_results: dict, summary: dict,
     lines.append(f"")
     lines.append(f"---")
     lines.append(f"")
+    if api_results.get("error"):
+        lines.append(f"> ⚠️ **情报查询未完成**: {api_results['error']}")
+        lines.append(f"")
     lines.append(f"## 概览")
     lines.append(f"")
     lines.append(f"| 指标 | 值 |")

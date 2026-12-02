@@ -13,7 +13,8 @@ Use this skill to enrich suspicious indicators and produce a structured Chinese 
    - IP/C2 investigation: prefer `scripts/generate_ip_report.py`.
    - Browser-only intelligence collection: use `scripts/browser_intel.py`.
    - Single endpoint lookup: use the corresponding small API script.
-   - Narrative attribution report: combine script output with the template in `assets/normal_analyze.md`.
+   - Narrative attribution draft: combine script output with `assets/normal_analyze.md` (analysis scratchpad) and `assets/simple_report.md` (v1.2 Markdown outline).
+   - Formal Word attribution report: generate `.docx` using `../Report-Maker/normal_attribution_report.py` with the official v1.2 template `assets/溯源分析报告模板v1.2-简版.docx`.
 2. Check credentials before querying:
    - Prefer `THREATBOOK_API_KEY` from the environment.
    - Use `config.json` only as a local fallback; never publish real API keys.
@@ -32,6 +33,7 @@ Use this skill to enrich suspicious indicators and produce a structured Chinese 
 | Upload suspicious file | `scripts/file_upload.py` | Uploads file for analysis. |
 | Query file report | `scripts/file_report.py` | Looks up MD5/SHA1/SHA256. |
 | Query multi-engine result | `scripts/file_multiengines.py` | Anti-virus engine detection summary. |
+| Build formal v1.2 DOCX report | `../Report-Maker/normal_attribution_report.py` | Uses `assets/溯源分析报告模板v1.2-简版.docx` to generate official China Mobile attribution reports. |
 
 ## Common Commands
 
@@ -41,6 +43,7 @@ python scripts/generate_ip_report.py --ips 147.124.213.232,112.17.79.157 -o c2_r
 python scripts/generate_ip_report.py --ip 223.104.41.95 --browser --username user@example.com --password "$THREATBOOK_PASSWORD"
 python scripts/browser_intel.py --ip 223.104.41.95 --cdp
 python scripts/file_report.py --hash_value <md5_or_sha1_or_sha256>
+python ../Report-Maker/normal_attribution_report.py --root <event_dir> --config <event_dir>/report_config.json --template assets/溯源分析报告模板v1.2-简版.docx
 ```
 
 ## References
